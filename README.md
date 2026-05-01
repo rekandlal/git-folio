@@ -13,9 +13,9 @@
 ### 🚀 About Me :
 
 - 🔭 Currently learning **Java Full Stack Development**
-- 🌱 Focusing on **Java, HTML, CSS, JavaScript & MySQL**
+- 🌱 Focusing on **Java, SpringBoot, HTML, CSS, JavaScript & MySQL**
 - 👯 Looking to collaborate on **Learning Projects**
-- 💬 Ask me about **Java, HTML, CSS, JavaScript, MySQL**
+- 💬 Ask me about **Java, SpringBoot, HTML, CSS, JavaScript, MySQL**
 - 📫 How to reach me: **[LinkedIn](https://www.linkedin.com/in/abhishekh-vishwakarma-13aa1b297/)**
 - ⚡ Fun fact: **Future Java Full Stack Developer in making!**
 
