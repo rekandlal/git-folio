@@ -803,6 +803,8 @@ def write_svg(filename: str, content: str) -> None:
 # ============================================================
 
 def main() -> None:
+    global OUTPUT_DIR
+    
     log("=" * 55)
     log("GITHUB PROFILE README RENDERER")
     log("=" * 55)
@@ -817,7 +819,6 @@ def main() -> None:
 
     output.mkdir(parents=True, exist_ok=True)
 
-    global OUTPUT_DIR
     OUTPUT_DIR = output
 
     user = fetch_github_data()
