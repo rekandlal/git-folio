@@ -1,111 +1,32 @@
-# <img src="https://raw.githubusercontent.com/MartinHeinz/MartinHeinz/master/wave.gif" width="30px"> Hi, I'm Abhishekh Vishwakarma
-
-<div align="center">
-  
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=2000&pause=1000&color=00D9FF&center=true&vCenter=true&width=600&height=70&lines=Aspiring+Java+Developer+%F0%9F%92%BB;Learning+Full+Stack+Development+%F0%9F%9A%80;Java+%7C+HTML+%7C+CSS+%7C+JavaScript;Future+Java+Full+Stack+Developer+%F0%9F%93%9A)](https://git.io/typing-svg)
-
-</div>
-
----
-
-<img align="right" alt="Coding" width="400" src="https://cdn.dribbble.com/users/1162077/screenshots/3848914/programmer.gif">
-
-### 🚀 About Me :
-
-- 🔭 Currently learning **Java Full Stack Development**
-- 🌱 Focusing on **Java, SpringBoot, HTML, CSS, JavaScript & MySQL**
-- 👯 Looking to collaborate on **Learning Projects**
-- 💬 Ask me about **Java, SpringBoot, HTML, CSS, JavaScript, MySQL**
-- 📫 How to reach me: **[LinkedIn](https://www.linkedin.com/in/abhishekh-vishwakarma-13aa1b297/)**
-- ⚡ Fun fact: **Future Java Full Stack Developer in making!**
-
-<br clear="both">
-
----
-
-## 🛠️ Tech Arsenal
-
 <div align="center">
 
-### 💻 Programming Languages
-![Java](https://img.shields.io/badge/Java-007396.svg?style=for-the-badge&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black)
-![C++](https://img.shields.io/badge/C++-00599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white)
+<a href="https://github.com/rekandlal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/header.svg"><img src="profile/cards/header.svg" width="100%" alt="Abhishekh Vishwakarma - Java Backend Developer"></picture></a>
 
-### 🎨 Frontend Development
-![HTML5](https://img.shields.io/badge/HTML5-E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-38B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+<img src="https://komarev.com/ghpvc/?username=rekandlal&label=Profile%20Views&color=FF8A3D&style=for-the-badge" alt="Profile views">
 
-### 🔧 Backend & Frameworks
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F.svg?style=for-the-badge&logo=spring-boot&logoColor=white)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/about.svg"><img src="profile/cards/about.svg" width="100%" alt="About me"></picture>
 
-### 🗄️ Databases
-![MySQL](https://img.shields.io/badge/MySQL-00000F.svg?style=for-the-badge&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/stack.svg"><img src="profile/cards/stack.svg" width="100%" alt="Tech stack"></picture>
 
-### 🔧 Tools & Technologies
-![Git](https://img.shields.io/badge/Git-F05032.svg?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-100000.svg?style=for-the-badge&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS%20Code-0078d4.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ%20IDEA-000000.svg?style=for-the-badge&logo=intellij-idea&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/stats.svg"><img src="profile/cards/stats.svg" width="49%" alt="GitHub stats"></picture><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/langs.svg"><img src="profile/cards/langs.svg" width="49%" alt="Most used languages"></picture>
 
-</div>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/streak.svg"><img src="profile/cards/streak.svg" width="100%" alt="Contribution streak"></picture>
 
----
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/tetris.svg"><img src="profile/cards/tetris.svg" width="100%" alt="Contribution Tetris"></picture>
 
-# 📊 GitHub Stats
-<div align="center">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/activity.svg"><img src="profile/cards/activity.svg" width="100%" alt="Contribution activity"></picture>
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=rekandlal&theme=aura_dark&hide_border=false&include_all_commits=true&count_private=false)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/trophies.svg"><img src="profile/cards/trophies.svg" width="100%" alt="Trophy cabinet"></picture>
 
-![](https://nirzak-streak-stats.vercel.app/?user=rekandlal&theme=aura_dark&hide_border=false)<br/>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/achievements.svg"><img src="profile/cards/achievements.svg" width="100%" alt="Achievements"></picture>
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=rekandlal&theme=aura_dark&hide_border=false&include_all_commits=true&count_private=false&layout=compact)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/cp.svg"><img src="profile/cards/cp.svg" width="100%" alt="Competitive programming"></picture>
 
-</div>
+<a href="https://github.com/rekandlal/genai-codebase-intelligence-platform"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/project1.svg"><img src="profile/cards/project1.svg" width="49%" alt=""></picture></a><a href="https://github.com/rekandlal/offline-upi-mesh-network"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/project2.svg"><img src="profile/cards/project2.svg" width="49%" alt=""></picture></a>
+<a href="https://github.com/rekandlal/MedSahi"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/project3.svg"><img src="profile/cards/project3.svg" width="49%" alt=""></picture></a><a href="https://github.com/rekandlal/Academix"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/project4.svg"><img src="profile/cards/project4.svg" width="49%" alt=""></picture></a>
 
----
+<a href="mailto:rekandlal11@gmail.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/link_email.svg"><img src="profile/cards/link_email.svg" width="13.4%" alt="email"></picture></a><a href="https://www.linkedin.com/in/abhishekh-vishwakarma-13aa1b297/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/link_linkedin.svg"><img src="profile/cards/link_linkedin.svg" width="13.4%" alt="linkedin"></picture></a><a href="https://x.com/rekandlal11"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/link_x.svg"><img src="profile/cards/link_x.svg" width="13.4%" alt="x"></picture></a><a href="https://leetcode.com/u/looper01/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/link_leetcode.svg"><img src="profile/cards/link_leetcode.svg" width="13.4%" alt="leetcode"></picture></a><a href="https://www.geeksforgeeks.org/user/YOUR_GFG_USERNAME/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/link_geeksforgeeks.svg"><img src="profile/cards/link_geeksforgeeks.svg" width="13.4%" alt="geeksforgeeks"></picture></a><a href="https://codeforces.com/profile/YOUR_CF_HANDLE"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/link_codeforces.svg"><img src="profile/cards/link_codeforces.svg" width="13.4%" alt="codeforces"></picture></a><a href="https://www.codechef.com/users/YOUR_CODECHEF_HANDLE"><picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/link_codechef.svg"><img src="profile/cards/link_codechef.svg" width="13.4%" alt="codechef"></picture></a>
 
-## 📊 Coding Activity
-<div align="center">
-
-### 📈 Contribution Graph
-![Contribution Graph](https://github-readme-activity-graph.vercel.app/graph?username=rekandlal&theme=aura_dark&hide_border=true&bg_color=00000000&color=f87171&line=f87171&point=f87171&area_color=f87171&title_color=f87171)
-
-### 🏆 Profile Stats
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=rekandlal&theme=aura_dark" alt="Profile Summary" />
-
-</div>
-
----
-
-## 🌐 Connect & Collaborate
-
-<div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abhishekh-vishwakarma-13aa1b297/)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rekandlal11@gmail.com)
-[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://x.com/rekandlal11)
-[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/looper01/)
-
-</div>
-
----
-
-<div align="center">
-
-### 💫 "Turning caffeine into code, one commit at a time"
-
-<img src="https://komarev.com/ghpvc/?username=rekandlal&label=Profile%20Views&color=0e75b6&style=for-the-badge" alt="Profile Views" />
-
-</div>
-
----
-
-<div align="center">
-  
-**⭐️ From [rekandlal](https://github.com/rekandlal) with ❤️**
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/static/footer.svg"><img src="profile/cards/footer.svg" width="100%" alt="Thanks for stopping by"></picture>
 
 </div>
