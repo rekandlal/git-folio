@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+        width="850" height="260" viewBox="0 0 850 260"
+        role="img" aria-label="Most Used Languages">
+    <defs>
+        <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#58A6FF"/>
+            <stop offset="100%" stop-color="#A371F7"/>
+        </linearGradient>
+
+        <style>
+            text {
+                font-family: Inter, Segoe UI, Arial, sans-serif;
+            }
+
+            .card {
+                fill: #161B22;
+                stroke: #30363D;
+                stroke-width: 1;
+            }
+
+            .muted {
+                fill: #8B949E;
+            }
+
+            .accent {
+                fill: #58A6FF;
+            }
+
+            .fade {
+                animation: fadeIn 1.2s ease both;
+            }
+
+            .float {
+                animation: float 4s ease-in-out infinite;
+            }
+
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(8px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            @keyframes float {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-4px); }
+            }
+        </style>
+    </defs>
+
+    <rect width="850" height="260"
+          rx="16" fill="#0D1117"/>
+
+    <rect x="1" y="1" width="848" height="258"
+          rx="15" class="card"/>
+    <text x="30" y="40" font-size="13" font-weight="700" fill="#58A6FF">MOST USED LANGUAGES</text>
+            <rect x="30.00" y="65"
+                  width="317.58"
+                  height="13"
+                  fill="#f1e05a"/>
+        
+            <rect x="347.58" y="65"
+                  width="167.42"
+                  height="13"
+                  fill="#b07219"/>
+        
+            <rect x="515.00" y="65"
+                  width="145.67"
+                  height="13"
+                  fill="#663399"/>
+        
+            <rect x="660.67" y="65"
+                  width="110.50"
+                  height="13"
+                  fill="#3178c6"/>
+        
+            <rect x="771.17" y="65"
+                  width="30.16"
+                  height="13"
+                  fill="#e34c26"/>
+        
+            <rect x="801.33" y="65"
+                  width="18.67"
+                  height="13"
+                  fill="#3572A5"/>
+        
+            <circle cx="35" cy="120" r="5"
+                    fill="#f1e05a"/>
+        <text x="50" y="125" font-size="13" font-weight="600" fill="#E6EDF3">JavaScript</text><text x="365" y="125" font-size="12" font-weight="400" fill="#8B949E">39%</text>
+            <circle cx="435" cy="120" r="5"
+                    fill="#b07219"/>
+        <text x="450" y="125" font-size="13" font-weight="600" fill="#E6EDF3">Java</text><text x="765" y="125" font-size="12" font-weight="400" fill="#8B949E">21%</text>
+            <circle cx="35" cy="162" r="5"
+                    fill="#663399"/>
+        <text x="50" y="167" font-size="13" font-weight="600" fill="#E6EDF3">CSS</text><text x="365" y="167" font-size="12" font-weight="400" fill="#8B949E">18%</text>
+            <circle cx="435" cy="162" r="5"
+                    fill="#3178c6"/>
+        <text x="450" y="167" font-size="13" font-weight="600" fill="#E6EDF3">TypeScript</text><text x="765" y="167" font-size="12" font-weight="400" fill="#8B949E">14%</text>
+            <circle cx="35" cy="204" r="5"
+                    fill="#e34c26"/>
+        <text x="50" y="209" font-size="13" font-weight="600" fill="#E6EDF3">HTML</text><text x="365" y="209" font-size="12" font-weight="400" fill="#8B949E">4%</text>
+            <circle cx="435" cy="204" r="5"
+                    fill="#3572A5"/>
+        <text x="450" y="209" font-size="13" font-weight="600" fill="#E6EDF3">Python</text><text x="765" y="209" font-size="12" font-weight="400" fill="#8B949E">2%</text></svg>
