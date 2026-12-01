@@ -1,0 +1,170 @@
+{
+  "java": {
+    "hex": "FFFFFF",
+    "mono": "J"
+  },
+  "springboot": {
+    "hex": "FFFFFF",
+    "mono": "S"
+  },
+  "mysql": {
+    "hex": "FFFFFF",
+    "mono": "M"
+  },
+  "postgresql": {
+    "hex": "FFFFFF",
+    "mono": "P"
+  },
+  "docker": {
+    "hex": "FFFFFF",
+    "mono": "D"
+  },
+  "git": {
+    "hex": "FFFFFF",
+    "mono": "G"
+  },
+  "python": {
+    "hex": "FFFFFF",
+    "mono": "P"
+  },
+  "rag": {
+    "hex": "FFFFFF",
+    "mono": "R"
+  },
+  "vectordatabase": {
+    "hex": "FFFFFF",
+    "mono": "V"
+  },
+  "cplusplus": {
+    "hex": "FFFFFF",
+    "mono": "C"
+  },
+  "javascript": {
+    "hex": "FFFFFF",
+    "mono": "J"
+  },
+  "html5": {
+    "hex": "FFFFFF",
+    "mono": "H"
+  },
+  "css3": {
+    "hex": "FFFFFF",
+    "mono": "C"
+  },
+  "nextdotjs": {
+    "hex": "FFFFFF",
+    "mono": "NJ"
+  },
+  "react": {
+    "hex": "FFFFFF",
+    "mono": "R"
+  },
+  "tailwindcss": {
+    "hex": "FFFFFF",
+    "mono": "T"
+  },
+  "nodedotjs": {
+    "hex": "FFFFFF",
+    "mono": "NJ"
+  },
+  "express": {
+    "hex": "FFFFFF",
+    "mono": "E"
+  },
+  "arduino": {
+    "hex": "FFFFFF",
+    "mono": "A"
+  },
+  "spring": {
+    "hex": "FFFFFF",
+    "mono": "S"
+  },
+  "springsecurity": {
+    "hex": "FFFFFF",
+    "mono": "S"
+  },
+  "jsonwebtokens": {
+    "hex": "FFFFFF",
+    "mono": "J"
+  },
+  "hibernate": {
+    "hex": "FFFFFF",
+    "mono": "H"
+  },
+  "mongodb": {
+    "hex": "FFFFFF",
+    "mono": "M"
+  },
+  "flyway": {
+    "hex": "FFFFFF",
+    "mono": "F"
+  },
+  "apachemaven": {
+    "hex": "FFFFFF",
+    "mono": "A"
+  },
+  "junit5": {
+    "hex": "FFFFFF",
+    "mono": "J"
+  },
+  "postman": {
+    "hex": "FFFFFF",
+    "mono": "P"
+  },
+  "github": {
+    "hex": "FFFFFF",
+    "mono": "G"
+  },
+  "githubactions": {
+    "hex": "FFFFFF",
+    "mono": "G"
+  },
+  "intellijidea": {
+    "hex": "FFFFFF",
+    "mono": "I"
+  },
+  "visualstudiocode": {
+    "hex": "FFFFFF",
+    "mono": "V"
+  },
+  "vercel": {
+    "hex": "FFFFFF",
+    "mono": "V"
+  },
+  "googlegemini": {
+    "hex": "FFFFFF",
+    "mono": "G"
+  },
+  "claude": {
+    "hex": "FFFFFF",
+    "mono": "C"
+  },
+  "leetcode": {
+    "hex": "FFFFFF",
+    "mono": "L"
+  },
+  "geeksforgeeks": {
+    "hex": "FFFFFF",
+    "mono": "G"
+  },
+  "codeforces": {
+    "hex": "FFFFFF",
+    "mono": "C"
+  },
+  "codechef": {
+    "hex": "FFFFFF",
+    "mono": "C"
+  },
+  "gmail": {
+    "hex": "FFFFFF",
+    "mono": "G"
+  },
+  "linkedin": {
+    "hex": "FFFFFF",
+    "mono": "L"
+  },
+  "x": {
+    "hex": "FFFFFF",
+    "mono": "X"
+  }
+}
