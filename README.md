@@ -16,6 +16,8 @@
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="https://YOUR-APP.vercel.app/api/card?name=activity&amp;static=1"><img src="https://YOUR-APP.vercel.app/api/card?name=activity" width="100%" alt="Contribution activity"></picture>
 
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://YOUR-APP.vercel.app/api/card?name=recent&amp;static=1"><img src="https://YOUR-APP.vercel.app/api/card?name=recent" width="100%" alt="Latest pushes"></picture>
+
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="https://YOUR-APP.vercel.app/api/card?name=trophies&amp;static=1"><img src="https://YOUR-APP.vercel.app/api/card?name=trophies" width="100%" alt="Trophy cabinet"></picture>
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="https://YOUR-APP.vercel.app/api/card?name=achievements&amp;static=1"><img src="https://YOUR-APP.vercel.app/api/card?name=achievements" width="100%" alt="Achievements"></picture>
