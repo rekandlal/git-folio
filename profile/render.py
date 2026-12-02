@@ -73,6 +73,45 @@ ME = {
     ],
 }
 
+STACK_LABELS = {
+    "java": "Java",
+    "python": "Python",
+    "cplusplus": "C++",
+    "javascript": "JavaScript",
+    "html5": "HTML5",
+    "css3": "CSS3",
+    "nextdotjs": "Next.js",
+    "react": "React",
+    "tailwindcss": "Tailwind CSS",
+    "nodedotjs": "Node.js",
+    "express": "Express",
+    "arduino": "Arduino",
+    "springboot": "Spring Boot",
+    "spring": "Spring",
+    "springsecurity": "Spring Security",
+    "jsonwebtokens": "JWT",
+    "hibernate": "Hibernate",
+    "mysql": "MySQL",
+    "postgresql": "PostgreSQL",
+    "mongodb": "MongoDB",
+    "flyway": "Flyway",
+    "apachemaven": "Maven",
+    "junit5": "JUnit 5",
+    "postman": "Postman",
+    "git": "Git",
+    "github": "GitHub",
+    "githubactions": "GitHub Actions",
+    "docker": "Docker",
+    "intellijidea": "IntelliJ IDEA",
+    "visualstudiocode": "VS Code",
+    "vercel": "Vercel",
+    "googlegemini": "Gemini",
+    "claude": "Claude",
+    "leetcode": "LeetCode",
+    "geeksforgeeks": "GeeksforGeeks",
+    "codeforces": "Codeforces",
+}
+
 # palette
 BG, BORDER, TEXT, MUTED = "#0F1012", "#262928", "#F3EEE6", "#A29C94"
 TANG, BUTTER, SAGE, BLUSH = "#FF8A3D", "#FFD45C", "#8FD694", "#FF9EB1"
@@ -621,46 +660,30 @@ def card_about(d):
 
 
 # --------------------------------------------------------------------------- #
-# (3) TECH STACK - 36 glossy balls on three tilted rings
+# (3) TECH STACK - labeled skills grouped by category
 # --------------------------------------------------------------------------- #
 def card_stack(d):
-    c = Card(1280, 470, label="Tech stack: 36 tools on three rotating rings")
-    c.header("TECH STACK", "36 tools")
-    c.d('<radialGradient id="ball" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFFFFF"/>'
-        '<stop offset=".55" stop-color="#EDE4D3"/><stop offset="1" stop-color="#B7AD9E"/></radialGradient>',
-        '<filter id="sh" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="5" stdDeviation="4" '
-        'flood-color="#000" flood-opacity=".55"/></filter>')
-    L, N, SAMP = 24, 12, 24
-    a, b, cyy = 172, 62, 262
+    c = Card(1280, 470, label="Tech stack: 36 labeled technologies grouped by category")
+    c.header("TECH STACK", "languages, frameworks & tools")
+    chip_w, chip_h, col_gap, row_gap = 176, 38, 12, 9
     for ri, (title, col, slugs) in enumerate(ME["stack"]):
         cx = 215 + ri * 425
-        tilt = [-9, 7, -7][ri]
-        th = math.radians(tilt)
-        c.t(cx, 138, title, 14, "m", col, "middle")
-        # ring: dim back half + brighter front half (tilted)
-        c.add(f'<g transform="translate({cx} {cyy}) rotate({tilt})"><path d="M{-a} 0A{a} {b} 0 0 1 {a} 0" fill="none" stroke="{col}" '
-              f'stroke-opacity=".22" stroke-width="2"/><path d="M{-a} 0A{a} {b} 0 0 0 {a} 0" fill="none" stroke="{col}" '
-              f'stroke-opacity=".6" stroke-width="2.5"/></g>')
-        sgn = -1 if ri == 1 else 1
-        for k, slug in enumerate(slugs):
-            ph = 2 * math.pi * k / N
-            def pos(phi):
-                x, y = a * math.cos(phi), b * math.sin(phi)
-                return (x * math.cos(th) - y * math.sin(th), x * math.sin(th) + y * math.cos(th), math.sin(phi))
-            pts_t, pts_s, pts_o = [], [], []
-            for s in range(SAMP + 1):
-                t = L * s / SAMP
-                x, y, dep = pos(ph + sgn * 2 * math.pi * s / SAMP)
-                pts_t.append((t, f"{r(cx + x)} {r(cyy + y)}"))
-                u = (dep + 1) / 2
-                pts_s.append((t, f"{r(.74 + .42 * u)}"))
-                pts_o.append((t, r(.5 + .5 * u)))
-            x, y, dep = pos(ph); u = (dep + 1) / 2
-            c.add(f'<g transform="translate({r(cx + x)} {r(cyy + y)})">{AT("translate", pts_t, L)}'
-                  f'<g transform="scale({r(.74 + .42 * u)})">{AT("scale", pts_s, L)}<g opacity="{r(.5 + .5 * u)}">{A("opacity", pts_o, L)}'
-                  f'<circle r="22" fill="url(#ball)" filter="url(#sh)"/><circle r="22" fill="none" stroke="#8C8273" stroke-opacity=".5"/>'
-                  f'{logo(slug, 17, brand_hex(slug))}<ellipse cx="-7" cy="-9" rx="8" ry="4.5" fill="#fff" opacity=".75" '
-                  f'transform="rotate(-30 -7 -9)"/></g></g></g>')
+        x0 = cx - (2 * chip_w + col_gap) / 2
+        c.t(cx, 126, title, 14, "m", col, "middle")
+        for i, slug in enumerate(slugs):
+            x = x0 + (i % 2) * (chip_w + col_gap)
+            y = 150 + (i // 2) * (chip_h + row_gap)
+            name = STACK_LABELS.get(slug, slug.replace("dotjs", ".js").replace("cplusplus", "C++").title())
+            badge = (f'<rect x="{r(x)}" y="{y}" width="{chip_w}" height="{chip_h}" rx="12" '
+                     f'fill="{mix(BG, col, .16)}" stroke="{col}" stroke-opacity=".35"/>'
+                     f'<circle cx="{r(x + 16)}" cy="{y + chip_h / 2}" r="4" fill="{col}"/>'
+                     f'{c.T(x + 29, y + 24, name, 13, "b5", TEXT)}')
+            if not STATIC:
+                delay = (ri * len(slugs) + i) * .035
+                badge = (f'<g opacity="0"><animate attributeName="opacity" values="0;1" begin="{delay:.2f}s" '
+                         f'dur=".35s" fill="freeze"/><animateTransform attributeName="transform" type="translate" '
+                         f'values="0 8;0 0" begin="{delay:.2f}s" dur=".35s" fill="freeze"/>{badge}</g>')
+            c.add(badge)
     return [("stack", c)]
 
 
