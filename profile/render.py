@@ -358,7 +358,7 @@ def whole_history(years):
     """every contribution year (GitHub limits one query to 12 months) -> {date: count} + lifetime totals"""
     days, tot = {}, {"commits": 0, "prs": 0, "issues": 0}
     now = dt.datetime.utcnow()
-    for y in sorted(years)[-10:]:
+    for y in sorted(years):
         end = min(dt.datetime(y, 12, 31, 23, 59, 59), now)
         c = gql(QUERY_YEAR, {"login": USER, "from": f"{y}-01-01T00:00:00Z",
                              "to": end.strftime("%Y-%m-%dT%H:%M:%SZ")})["user"]["contributionsCollection"]
@@ -852,33 +852,56 @@ def card_streak(d):
 # (6) CONTRIBUTION TETRIS
 # --------------------------------------------------------------------------- #
 def card_tetris(d):
-    weeks = d["weeks"][-53:]
-    c = Card(1280, 366, label="Contribution graph as falling Tetris blocks")
-    c.header("CONTRIBUTION TETRIS", "the whole year, dropped block by block")
-    L, pitch, cell = 16, 21.6, 17
-    gx, gy = (1280 - 53 * pitch) / 2 + 2, 150
-    mx = max((x for w in weeks for _, x in w), default=1)
-    # rail + trolley + cable + claw holding a block
-    c.add(f'<rect x="24" y="82" width="1232" height="6" rx="3" fill="#24262B"/>')
-    xs = [gx + i * pitch + cell / 2 for i in range(len(weeks))]
-    tp = [(0, xs[0])] + [(0.4 + i * .1, xs[i]) for i in range(0, len(weeks), 3)] + [(10, xs[-1]), (12.5, xs[0])]
-    c.add(f'<g transform="translate({r(xs[-1])} 0)">{AT("translate", [(t, f"{r(x)} 0") for t, x in tp], L)}'
-          f'<rect x="-22" y="76" width="44" height="18" rx="4" fill="{BUTTER}"/><rect x="-14" y="94" width="28" height="4" fill="{TANG}"/>'
-          f'<line x1="0" y1="98" x2="0" y2="112" stroke="{MUTED}" stroke-width="2"/>'
-          f'<path d="M-12 112h24M-12 112v8M12 112v8" stroke="{BUTTER}" stroke-width="3" fill="none" stroke-linecap="round"/>'
-          f'<rect x="-8" y="116" width="16" height="16" rx="3" fill="{TANG}"/></g>')
-    for i, w in enumerate(weeks):
-        col_pts = []
-        cells = ""
-        for j, (day, v) in enumerate(w):
-            col = HEAT[heat_level(v, mx)]
-            t0 = .4 + i * .1 + j * .02
-            tr = [(0, -230), (t0, -230)] + ease(t0, t0 + .35, -230, 0, 3) + [(t0 + .5, -9), (t0 + .62, 0), (10.0 + i * .04 + .8, 0), (10.0 + i * .04 + .81, -230)]
-            cells += (f'<rect x="{r(gx + i * pitch)}" y="{r(gy + j * pitch)}" width="{cell}" height="{cell}" rx="3.5" fill="{col}" stroke="{col}">'
-                      f'{AT("translate", [(t, f"0 {r(v_)}") for t, v_ in tr], L)}</rect>')
-        ce = 10.0 + i * .04
-        c.add(f'<g stroke-width="0" opacity="1">{A("stroke-width", [(0, 0), (ce, 0), (ce + .35, 7)], L)}'
-              f'{A("opacity", [(0, 1), (ce, 1), (ce + .8, 0), (L - .01, 0), (L, 1)], L)}{cells}</g>')
+    history = d.get("all_days")
+    full_history = bool(history)
+    if not history:
+        history = [day for week in d["weeks"] for day in week]
+    by_year = {}
+    for day, count in history:
+        by_year.setdefault(day.year, {})[day] = count
+    years = sorted(by_year, reverse=True)
+
+    pad, gap, panel_h, row_pitch, top = 32, 18, 100, 108, 88
+    panel_w = (1280 - 2 * pad - gap) / 2
+    rows = (len(years) + 1) // 2
+    height = top + max(rows, 1) * row_pitch + 18
+    label = "all contribution years" if full_history else "recent contributions only"
+    c = Card(1280, height, label=f"Contribution Tetris: {label}")
+    c.header("CONTRIBUTION TETRIS", f"{len(years)} years tracked" if full_history else label)
+    animation_index = 0
+    for index, year in enumerate(years):
+        x = pad + (index % 2) * (panel_w + gap)
+        y = top + (index // 2) * row_pitch
+        days = by_year[year]
+        first = dt.date(year, 1, 1)
+        last = dt.date(year, 12, 31)
+        first_sunday = first - dt.timedelta(days=(first.weekday() + 1) % 7)
+        last_saturday = last + dt.timedelta(days=(5 - last.weekday()) % 7)
+        columns = (last_saturday - first_sunday).days // 7 + 1
+        pitch, cell = 9, 7
+        grid_x = x + (panel_w - columns * pitch) / 2
+        grid_y = y + 27
+        mx = max(days.values(), default=0)
+        panel = (f'<rect x="{r(x)}" y="{y}" width="{r(panel_w)}" height="{panel_h}" rx="12" '
+                 f'fill="#14161A" stroke="{BORDER}"/>'
+                 f'{c.T(x + 14, y + 20, str(year), 13, "m", TEXT)}'
+                 f'{c.T(x + panel_w - 14, y + 20, f"{sum(days.values()):,} contributions", 11, "m", MUTED, "end")}')
+        for day in sorted(days):
+            week = (day - first_sunday).days // 7
+            weekday = (day.weekday() + 1) % 7
+            color = HEAT[heat_level(days[day], mx)]
+            panel += (f'<rect x="{r(grid_x + week * pitch)}" y="{r(grid_y + weekday * pitch)}" '
+                      f'width="{cell}" height="{cell}" rx="2" fill="{color}">'
+                      f'<title>{day.isoformat()}: {days[day]} contributions</title></rect>')
+        if not STATIC:
+            delay = animation_index * .12
+            panel = (f'<g opacity="0"><animate attributeName="opacity" values="0;1" begin="{delay:.2f}s" '
+                     f'dur=".45s" fill="freeze"/><animateTransform attributeName="transform" type="translate" '
+                     f'values="0 -18;0 0" begin="{delay:.2f}s" dur=".45s" fill="freeze"/>{panel}</g>')
+        c.add(panel)
+        animation_index += 1
+    if not years:
+        c.t(640, 142, "No contribution history available", 16, "m", MUTED, "middle")
     return [("tetris", c)]
 
 
