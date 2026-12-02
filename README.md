@@ -2,8 +2,6 @@
 
 <a href="https://github.com/rekandlal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/rekandlal/rekandlal/main/profile/cards/static/header.svg"><img src="https://raw.githubusercontent.com/rekandlal/rekandlal/main/profile/cards/header.svg" width="100%" alt="Abhishekh Vishwakarma - Java Backend Developer"></picture></a>
 
-<img src="https://komarev.com/ghpvc/?username=rekandlal&label=Profile%20Views&color=FF8A3D&style=for-the-badge" alt="Profile views">
-
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/rekandlal/rekandlal/main/profile/cards/static/about.svg"><img src="https://raw.githubusercontent.com/rekandlal/rekandlal/main/profile/cards/about.svg" width="100%" alt="About me"></picture>
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/rekandlal/rekandlal/main/profile/cards/static/stack.svg"><img src="https://raw.githubusercontent.com/rekandlal/rekandlal/main/profile/cards/stack.svg" width="100%" alt="Tech stack"></picture>
