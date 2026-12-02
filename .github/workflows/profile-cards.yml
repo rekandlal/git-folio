@@ -2,15 +2,20 @@ name: profile-cards
 
 on:
   schedule:
-    - cron: "17 2 * * *"      # daily
-  workflow_dispatch:
+    - cron: "*/5 * * * *"  
+  workflow_dispatch: 
   push:
     paths:
       - "profile/render.py"
       - "profile/icons.json"
+      - ".github/workflows/profile-cards.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -26,11 +31,13 @@ jobs:
         run: pip install fonttools pillow
 
       - name: Install fonts (Bricolage Grotesque + Fragment Mono)
-        run: npm install --prefix profile/.fonts @fontsource/bricolage-grotesque @fontsource/fragment-mono
+        run: |
+          mkdir -p profile/.fonts
+          npm install --prefix profile/.fonts @fontsource/bricolage-grotesque @fontsource/fragment-mono
 
       - name: Render cards (animated + static)
         env:
-          # add a PAT as secret PROFILE_TOKEN if you want private contributions counted
+          # optional: add a PAT as repo secret PROFILE_TOKEN to count private contributions
           GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
         run: python profile/render.py
@@ -39,5 +46,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/cards
-          git diff --cached --quiet || (git commit -m "chore: refresh profile cards" && git push)
+          git add -A profile/cards
+          if git diff --cached --quiet; then
+            echo "No changes in profile/cards"
+          else
+            git commit -m "chore: refresh profile cards"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
