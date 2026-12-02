@@ -65,11 +65,11 @@ ME = {
     ],
     "stack": [
         ("LANGUAGES + WEB", "#FF8A3D", ["java", "python", "cplusplus", "javascript", "html5", "css3",
-                                        "nextdotjs", "react", "tailwindcss", "nodedotjs", "express", "arduino"]),
+                                        "nextdotjs", "react", "tailwindcss"]),
         ("BACKEND + DATA", "#8FD694", ["springboot", "spring", "springsecurity", "jsonwebtokens", "hibernate",
                                        "mysql", "postgresql", "mongodb", "flyway", "apachemaven", "junit5", "postman"]),
         ("TOOLS + AI", "#FF9EB1", ["git", "github", "githubactions", "docker", "intellijidea", "visualstudiocode",
-                                   "vercel", "googlegemini", "claude", "leetcode", "geeksforgeeks", "codeforces"]),
+                                   "googlegemini", "claude", "rag", "llm", "vectordatabase"]),
     ],
 }
 
@@ -83,9 +83,6 @@ STACK_LABELS = {
     "nextdotjs": "Next.js",
     "react": "React",
     "tailwindcss": "Tailwind CSS",
-    "nodedotjs": "Node.js",
-    "express": "Express",
-    "arduino": "Arduino",
     "springboot": "Spring Boot",
     "spring": "Spring",
     "springsecurity": "Spring Security",
@@ -104,12 +101,11 @@ STACK_LABELS = {
     "docker": "Docker",
     "intellijidea": "IntelliJ IDEA",
     "visualstudiocode": "VS Code",
-    "vercel": "Vercel",
     "googlegemini": "Gemini",
     "claude": "Claude",
-    "leetcode": "LeetCode",
-    "geeksforgeeks": "GeeksforGeeks",
-    "codeforces": "Codeforces",
+    "rag": "RAG",
+    "llm": "LLM",
+    "vectordatabase": "Vector Database",
 }
 
 # palette
@@ -663,15 +659,20 @@ def card_about(d):
 # (3) TECH STACK - labeled skills grouped by category
 # --------------------------------------------------------------------------- #
 def card_stack(d):
-    c = Card(1280, 470, label="Tech stack: 36 labeled technologies grouped by category")
-    c.header("TECH STACK", "languages, frameworks & tools")
+    total = sum(len(slugs) for _, _, slugs in ME["stack"])
+    c = Card(1280, 470, label=f"Tech stack: {total} labeled technologies grouped by category")
+    c.header("TECH STACK", f"{total} technologies")
     chip_w, chip_h, col_gap, row_gap = 176, 38, 12, 9
+    animation_index = 0
     for ri, (title, col, slugs) in enumerate(ME["stack"]):
         cx = 215 + ri * 425
         x0 = cx - (2 * chip_w + col_gap) / 2
         c.t(cx, 126, title, 14, "m", col, "middle")
         for i, slug in enumerate(slugs):
-            x = x0 + (i % 2) * (chip_w + col_gap)
+            column = (i % 2) * (chip_w + col_gap)
+            if len(slugs) % 2 and i == len(slugs) - 1:
+                column = (chip_w + col_gap) / 2
+            x = x0 + column
             y = 150 + (i // 2) * (chip_h + row_gap)
             name = STACK_LABELS.get(slug, slug.replace("dotjs", ".js").replace("cplusplus", "C++").title())
             badge = (f'<rect x="{r(x)}" y="{y}" width="{chip_w}" height="{chip_h}" rx="12" '
@@ -679,11 +680,12 @@ def card_stack(d):
                      f'<circle cx="{r(x + 16)}" cy="{y + chip_h / 2}" r="4" fill="{col}"/>'
                      f'{c.T(x + 29, y + 24, name, 13, "b5", TEXT)}')
             if not STATIC:
-                delay = (ri * len(slugs) + i) * .035
+                delay = animation_index * .035
                 badge = (f'<g opacity="0"><animate attributeName="opacity" values="0;1" begin="{delay:.2f}s" '
                          f'dur=".35s" fill="freeze"/><animateTransform attributeName="transform" type="translate" '
                          f'values="0 8;0 0" begin="{delay:.2f}s" dur=".35s" fill="freeze"/>{badge}</g>')
             c.add(badge)
+            animation_index += 1
     return [("stack", c)]
 
 
