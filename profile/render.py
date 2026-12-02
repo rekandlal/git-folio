@@ -143,7 +143,7 @@ FONTS = {  # key: (npm package, file, css weight, family name)
     "b8": ("bricolage-grotesque", "bricolage-grotesque-latin-800-normal.woff", "F800"),
     "m": ("fragment-mono", "fragment-mono-latin-400-normal.woff", "FM"),
 }
-FONT_BASES = [HERE / ".fonts" / "node_modules" / "@fontsource", HERE / "node_modules" / "@fontsource"]
+FONT_BASES = [HERE / "fonts", HERE / ".fonts" / "node_modules" / "@fontsource", HERE / "node_modules" / "@fontsource"]
 _fcache = {}
 
 
@@ -285,11 +285,65 @@ QUERY = """
 query($login:String!){ user(login:$login){
   createdAt followers{totalCount}
   contributionsCollection{ totalCommitContributions totalPullRequestContributions totalIssueContributions
+    restrictedContributionsCount contributionYears
     contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } } }
   repositoriesContributedTo(first:1){totalCount}
   repositories(ownerAffiliations:[OWNER], privacy:PUBLIC, isFork:false, first:100){ totalCount
     nodes{ stargazerCount languages(first:6, orderBy:{field:SIZE, direction:DESC}){ edges{ size node{ name color } } } } }
 }}"""
+
+
+QUERY_YEAR = """
+query($login:String!, $from:DateTime!, $to:DateTime!){ user(login:$login){
+  contributionsCollection(from:$from, to:$to){ totalCommitContributions totalPullRequestContributions
+    totalIssueContributions restrictedContributionsCount
+    contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } } }
+}}"""
+
+
+QUERY_RECENT = """
+query($login:String!){ user(login:$login){
+  repositories(first:5, privacy:PUBLIC, ownerAffiliations:[OWNER], orderBy:{field:PUSHED_AT, direction:DESC}){ nodes{
+    name pushedAt primaryLanguage{ name color }
+    defaultBranchRef{ target{ ... on Commit{ messageHeadline committedDate } } } } }
+}}"""
+
+
+def recent_pushes():
+    out = []
+    for n in gql(QUERY_RECENT, {"login": USER})["user"]["repositories"]["nodes"]:
+        t = ((n.get("defaultBranchRef") or {}).get("target")) or {}
+        lang = n.get("primaryLanguage") or {}
+        out.append((n["name"], t.get("messageHeadline") or "no commits yet", t.get("committedDate") or n["pushedAt"],
+                    lang.get("name") or "", lang.get("color") or "#8b949e"))
+    return out
+
+
+def whole_history(years):
+    """every contribution year (GitHub limits one query to 12 months) -> {date: count} + lifetime totals"""
+    days, tot = {}, {"commits": 0, "prs": 0, "issues": 0}
+    now = dt.datetime.utcnow()
+    for y in sorted(years)[-10:]:
+        end = min(dt.datetime(y, 12, 31, 23, 59, 59), now)
+        c = gql(QUERY_YEAR, {"login": USER, "from": f"{y}-01-01T00:00:00Z",
+                             "to": end.strftime("%Y-%m-%dT%H:%M:%SZ")})["user"]["contributionsCollection"]
+        tot["commits"] += c["totalCommitContributions"] + c["restrictedContributionsCount"]
+        tot["prs"] += c["totalPullRequestContributions"]; tot["issues"] += c["totalIssueContributions"]
+        for w in c["contributionCalendar"]["weeks"]:
+            for x in w["contributionDays"]:
+                days[dt.date.fromisoformat(x["date"])] = x["contributionCount"]
+    return sorted(days.items()), tot
+
+
+def check_token_owner():
+    """the built-in Actions token only sees PUBLIC data; warn loudly if so"""
+    try:
+        me = gql("{ viewer { login } }")["viewer"]["login"]
+    except Exception:
+        me = None
+    if (me or "").lower() != USER.lower():
+        print("WARNING: token is not your own personal token -> PRIVATE contributions are NOT counted. "
+              "Add a PAT (read:user + repo) as repo secret PROFILE_TOKEN.")
 
 
 def streaks(days):
@@ -330,6 +384,8 @@ def sample_data():
             "followers": 9, "contrib_to": 6, "years": 2,
             "langs": [("Java", 52.0, "#b07219"), ("JavaScript", 18.0, "#f1e05a"), ("HTML", 11.0, "#e34c26"),
                       ("Python", 8.0, "#3572A5"), ("CSS", 6.0, "#563d7c"), ("Other", 5.0, "#8b949e")],
+            "recent": [("MedSahi", "add JWT role checks", (dt.datetime.utcnow() - dt.timedelta(hours=3)).isoformat() + "Z", "Java", "#b07219"),
+                       ("Academix", "fix login redirect", (dt.datetime.utcnow() - dt.timedelta(days=2)).isoformat() + "Z", "Java", "#b07219")],
             "achievements": [("Pull Shark", 2), ("Quickdraw", 1), ("YOLO", 1), ("Starstruck", 1)]}
 
 
@@ -353,8 +409,13 @@ def fetch():
     if not TOKEN:
         print("GITHUB_TOKEN not set -> using sample data"); SAMPLE = True; return sample_data()
     try:
+        check_token_owner()
         u = gql(QUERY, {"login": USER})["user"]
         cc = u["contributionsCollection"]
+        try:
+            all_days, life = whole_history(cc["contributionYears"])
+        except Exception as e:
+            print("full-history fetch failed, using last 12 months only:", e); all_days, life = None, None
         weeks = [[(dt.date.fromisoformat(x["date"]), x["contributionCount"]) for x in w["contributionDays"]]
                  for w in cc["contributionCalendar"]["weeks"]]
         bytes_by, color = {}, {}
@@ -369,10 +430,13 @@ def fetch():
         rest = sum(b for _, b in top[5:])
         if rest: langs.append(("Other", rest * 100 / tot, "#8b949e"))
         yrs = max(1, dt.date.today().year - int(u["createdAt"][:4]))
-        data = {"weeks": weeks, "commits": cc["totalCommitContributions"], "prs": cc["totalPullRequestContributions"],
+        data = {"weeks": weeks, "all_days": all_days, "life": life,
+                "commits": cc["totalCommitContributions"] + cc["restrictedContributionsCount"], "prs": cc["totalPullRequestContributions"],
                 "issues": cc["totalIssueContributions"], "stars": stars, "repos": u["repositories"]["totalCount"],
                 "followers": u["followers"]["totalCount"], "contrib_to": u["repositoriesContributedTo"]["totalCount"],
                 "years": yrs, "langs": langs or sample_data()["langs"]}
+        try: data["recent"] = recent_pushes()
+        except Exception as e: print("recent pushes failed:", e); data["recent"] = []
         ach = scrape_achievements()
         data["achievements"] = ach if ach else []
         return data
@@ -727,7 +791,7 @@ def fmt_s(dd): return f"{dd.strftime('%b')} {dd.day}" if dd else "-"
 
 
 def card_streak(d):
-    days = [x for w in d["weeks"] for x in w]
+    days = d.get("all_days") or [x for w in d["weeks"] for x in w]
     s = streaks(days)
     c = Card(1280, 300, label=f"Contribution streak: {s['cur'][0]} day current, {s['best'][0]} day longest")
     c.header("CONTRIBUTION STREAK")
@@ -735,7 +799,7 @@ def card_streak(d):
     for x in (426, 853): c.add(f'<line x1="{x}" y1="86" x2="{x}" y2="262" stroke="{BORDER}" stroke-width="2"/>')
     # total
     c.t(213, 172, f"{s['total']:,}", 64, "b8", TANG, "middle")
-    c.t(213, 206, "Total contributions", 15, "m", TEXT, "middle")
+    c.t(213, 206, "Total contributions (all time)" if d.get("all_days") else "Total contributions", 15, "m", TEXT, "middle")
     c.t(213, 232, f"{fmt(s['range'][0])} - {fmt(s['range'][1])}", 13, "m", MUTED, "middle")
     # current with ring + flame
     cur, cs, ce = s["cur"]; best = s["best"][0]
@@ -849,6 +913,42 @@ def card_activity(d):
     for k in range(5): c.add(f'<rect x="{lx + 10 + k * 18}" y="428" width="14" height="14" rx="3" fill="{HEAT[k + 1] if k else HEAT[0]}"/>')
     c.t(lx + 10 + 5 * 18 + 4, 438, "More", 11, "m", MUTED)
     return [("activity", c)]
+
+
+# --------------------------------------------------------------------------- #
+# LATEST PUSHES - newest commit of your most recently pushed public repos
+# --------------------------------------------------------------------------- #
+def ago(iso):
+    t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).replace(tzinfo=None)
+    sec = max(0, int((dt.datetime.utcnow() - t).total_seconds()))
+    for n, u in ((86400, "d"), (3600, "h"), (60, "m")):
+        if sec >= n: return f"{sec // n}{u} ago"
+    return "just now"
+
+
+def trunc(s, maxw, size, k):
+    if tw(s, size, k) <= maxw: return s
+    while s and tw(s + "...", size, k) > maxw: s = s[:-1]
+    return s.rstrip() + "..."
+
+
+def card_recent(d):
+    rows = d.get("recent") or []
+    c = Card(1280, 110 + max(1, len(rows)) * 58, label="Latest pushes")
+    c.header("LATEST PUSHES", "live from GitHub")
+    if not rows:
+        c.t(640, 110, "No public pushes found yet.", 18, "b5", MUTED, "middle"); return [("recent", c)]
+    L = 10
+    for i, (name, msg, when, lang, col) in enumerate(rows):
+        y = 100 + i * 58
+        c.add(f'<g opacity="1">{A("opacity", [(0, 0), (i * .25, 0), (i * .25 + .4, 1)], L)}'
+              f'<rect x="32" y="{y}" width="1216" height="46" rx="12" fill="#15171A" stroke="{BORDER}"/>'
+              f'<circle cx="58" cy="{y + 23}" r="6" fill="{col}"/>')
+        c.t(76, y + 29, trunc(name, 300, 19, "b7"), 19, "b7", TEXT)
+        c.t(400, y + 29, trunc(msg, 640, 16, "b5"), 16, "b5", MUTED)
+        c.t(1226, y + 28, ago(when), 13, "m", TANG, "end")
+        c.add("</g>")
+    return [("recent", c)]
 
 
 # --------------------------------------------------------------------------- #
@@ -1054,7 +1154,7 @@ def card_footer(d):
 
 
 # --------------------------------------------------------------------------- #
-BUILDERS = [card_header, card_about, card_stack, card_stats, card_langs, card_streak, card_tetris, card_activity,
+BUILDERS = [card_header, card_about, card_stack, card_stats, card_langs, card_streak, card_tetris, card_activity, card_recent,
             card_trophies, card_achievements, card_cp, card_projects, card_links, card_footer]
 AV = None
 
