@@ -112,6 +112,7 @@ STACK_LABELS = {
 BG, BORDER, TEXT, MUTED = "#0F1012", "#262928", "#F3EEE6", "#A29C94"
 TANG, BUTTER, SAGE, BLUSH = "#FF8A3D", "#FFD45C", "#8FD694", "#FF9EB1"
 HEAT = ["#1C1E22", "#2E4429", "#4C7A38", "#8FD694", "#FFD45C", "#FF8A3D"]
+CONTRIBUTION_HEAT = ["#161B22", "#0E4429", "#006D32", "#26A641", "#39D353"]
 INK = "#17130B"
 
 STATIC = os.environ.get("STATIC") == "1"
@@ -854,9 +855,9 @@ def card_streak(d):
 def card_tetris(d):
     weeks = d["weeks"][-53:]
     c = Card(1280, 366, label="Contribution graph as falling Tetris blocks")
-    c.header("CONTRIBUTION TETRIS", "last 12 months, dropped block by block")
+    c.header("CONTRIBUTION TETRIS", "last 12 months - contributions by day")
     L, pitch, cell = 16, 21.6, 17
-    gx, gy = (1280 - 53 * pitch) / 2 + 2, 150
+    gx, gy = (1280 - 53 * pitch) / 2 + 2, 166
     mx = max((x for w in weeks for _, x in w), default=1)
     c.add(f'<rect x="24" y="82" width="1232" height="6" rx="3" fill="#24262B"/>')
     xs = [gx + i * pitch + cell / 2 for i in range(len(weeks))]
@@ -867,16 +868,35 @@ def card_tetris(d):
           f'<path d="M-12 112h24M-12 112v8M12 112v8" stroke="{BUTTER}" stroke-width="3" fill="none" stroke-linecap="round"/>'
           f'<rect x="-8" y="116" width="16" height="16" rx="3" fill="{TANG}"/></g>')
     for i, week in enumerate(weeks):
-        cells = ""
+        first_of_month = next((day for day, _ in week if day.day == 1), None)
+        if first_of_month:
+            c.t(gx + i * pitch, 151, first_of_month.strftime("%b"), 10, "m", MUTED)
+    if weeks:
+        for j, (day, _) in enumerate(weeks[0]):
+            if day.weekday() in (0, 2, 4):
+                c.t(gx - 8, gy + j * pitch + 12, day.strftime("%a")[:3], 9, "m", MUTED, "end")
+    for i, week in enumerate(weeks):
+        base_cells, falling_cells = "", ""
         for j, (day, count) in enumerate(week):
-            col = HEAT[heat_level(count, mx)]
+            level = 0 if count <= 0 or mx <= 0 else min(4, 1 + int(count / mx * 3.999))
+            col = CONTRIBUTION_HEAT[level]
+            x = r(gx + i * pitch)
+            y = r(gy + j * pitch)
+            base_cells += (f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3.5" fill="{col}">'
+                           f'<title>{day.isoformat()}: {count} contributions</title></rect>')
             t0 = .4 + i * .1 + j * .02
             tr = [(0, -230), (t0, -230)] + ease(t0, t0 + .35, -230, 0, 3) + [(t0 + .5, -9), (t0 + .62, 0), (10.0 + i * .04 + .8, 0), (10.0 + i * .04 + .81, -230)]
-            cells += (f'<rect x="{r(gx + i * pitch)}" y="{r(gy + j * pitch)}" width="{cell}" height="{cell}" rx="3.5" fill="{col}" stroke="{col}">'
-                      f'{AT("translate", [(t, f"0 {r(value)}") for t, value in tr], L)}</rect>')
+            falling_cells += (f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3.5" fill="{col}" stroke="{col}" opacity=".7">'
+                              f'{AT("translate", [(t, f"0 {r(value)}") for t, value in tr], L)}</rect>')
+        c.add(base_cells)
         end = 10.0 + i * .04
         c.add(f'<g stroke-width="0" opacity="1">{A("stroke-width", [(0, 0), (end, 0), (end + .35, 7)], L)}'
-              f'{A("opacity", [(0, 1), (end, 1), (end + .8, 0), (L - .01, 0), (L, 1)], L)}{cells}</g>')
+              f'{A("opacity", [(0, 1), (end, 1), (end + .8, 0), (L - .01, 0), (L, 1)], L)}{falling_cells}</g>')
+    c.t(32, 354, "Hover a tile to see its date and contribution count", 11, "m", MUTED)
+    c.t(962, 354, "Less", 11, "m", MUTED, "end")
+    for i, color in enumerate(CONTRIBUTION_HEAT):
+        c.add(f'<rect x="{r(972 + i * 19)}" y="340" width="14" height="14" rx="3" fill="{color}"/>')
+    c.t(1074, 354, "More", 11, "m", MUTED)
     return [("tetris", c)]
 
 
