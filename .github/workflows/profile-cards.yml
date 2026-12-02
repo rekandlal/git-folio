@@ -41,16 +41,3 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
         run: python profile/render.py
-
-      - name: Commit profile/cards only if changed
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A profile/cards
-          if git diff --cached --quiet; then
-            echo "No changes in profile/cards"
-          else
-            git commit -m "chore: refresh profile cards"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push
-          fi
